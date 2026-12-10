@@ -1,0 +1,6 @@
+// Windows resource script: embeds glest.ico into glest.exe
+#include <winres.h>
+
+#ifdef GLEST_ICON_PATH
+IDI_APP_ICON ICON GLEST_ICON_PATH
+#endif

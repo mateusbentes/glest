@@ -1,0 +1,17 @@
+# Build outputs (cmake presets in mk/ build into mk/build/*)
+/mk/build/
+
+# Compiled binaries land at the game root
+/glest
+/glest_editor
+/glest_editor.exe
+/glest.exe
+/glest.app/
+*.glest.log
+/glest.log
+
+# OS / IDE junk
+Thumbs.db
+.DS_Store
+*.user
+.idea/
