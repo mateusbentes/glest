@@ -21,6 +21,7 @@
 #include "main.h"
 #include "sound_renderer.h"
 #include "logger.h"
+#include "game_util.h"
 #include "profiler.h"
 #include "core_data.h"
 #include "metrics.h"
@@ -198,7 +199,7 @@ void Program::init(WindowGl *window){
 
     //log start
 	Logger &logger= Logger::getInstance();
-	logger.setFile("glest.log");
+	logger.setFile(getGlestUserDir()+"/glest.log");
 	logger.clear();
 
 	//lang

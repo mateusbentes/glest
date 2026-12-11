@@ -26,6 +26,7 @@ extern const string mailString;
 extern const string glestVersionString;
 extern const string networkVersionString;
 
+string getGlestUserDir();
 string getCrashDumpFileName();
 string getNetworkVersionString();
 string getAboutString1(int i);

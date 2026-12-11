@@ -18,6 +18,10 @@
 #include "lang.h"
 #include "leak_dumper.h"
 
+#include <cerrno>
+#include <cstdio>
+#include <cstring>
+
 using namespace std;
 using namespace Shared::Graphics;
 
@@ -57,7 +61,8 @@ void Logger::clear(){
 
 	FILE *f= fopen(fileName.c_str(), "wt+");
 	if(f==NULL){
-		throw runtime_error("Error opening log file"+ fileName);
+		fprintf(stderr, "Warning: could not open log file '%s' for writing (%s); continuing without file logging.\n", fileName.c_str(), strerror(errno));
+		return;
 	}
     
     fprintf(f, "%s", s.c_str());

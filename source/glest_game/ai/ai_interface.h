@@ -17,6 +17,7 @@
 #include "command.h"
 #include "conversion.h"
 #include "ai.h"
+#include "game_util.h"
 
 using Shared::Util::intToStr;
 
@@ -84,7 +85,7 @@ public:
 	bool isFreeCells(const Vec2i &pos, int size, Field field);
 
 private:
-	string getLogFilename() const	{return "ai"+intToStr(factionIndex)+".log";}
+	string getLogFilename() const	{return getGlestUserDir()+"/ai"+intToStr(factionIndex)+".log";}
 };
 
 }}//end namespace

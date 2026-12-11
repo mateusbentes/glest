@@ -17,6 +17,13 @@
 #include "config.h"
 #include "leak_dumper.h"
 #include <climits>
+#include <cstdlib>
+#ifdef _WIN32
+#include <direct.h>
+#else
+#include <sys/stat.h>
+#include <sys/types.h>
+#endif
 
 using namespace Shared::Util;
 
@@ -25,8 +32,19 @@ namespace Glest{ namespace Game{
 const string mailString= "contact_game@glest.org";
 const string glestVersionString= "v3.2.2";
 
+string getGlestUserDir(){
+	const char *home= getenv("HOME");
+	string dir= (home != NULL && home[0] != '\0') ? string(home)+"/.glest" : string(".glest");
+#ifdef _WIN32
+	_mkdir(dir.c_str());
+#else
+	mkdir(dir.c_str(), 0755);
+#endif
+	return dir;
+}
+
 string getCrashDumpFileName(){
-	return "glest"+glestVersionString+".dmp";
+	return getGlestUserDir()+"/glest"+glestVersionString+".dmp";
 }
 
 string getNetworkVersionString(){

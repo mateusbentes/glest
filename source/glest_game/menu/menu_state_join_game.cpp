@@ -23,6 +23,7 @@
 #include "conversion.h"
 #include "game.h"
 #include "socket.h"
+#include "game_util.h"
 
 #include "leak_dumper.h"
 
@@ -35,7 +36,7 @@ using namespace Shared::Util;
 // ===============================
 
 const int MenuStateJoinGame::newServerIndex= 0;
-const string MenuStateJoinGame::serverFileName= "servers.ini";
+const string MenuStateJoinGame::serverFileName= getGlestUserDir()+"/servers.ini";
 
 MenuStateJoinGame::MenuStateJoinGame(Program *program, MainMenu *mainMenu, bool connect, Ip serverIp):
 	MenuState(program, mainMenu, "join-game")
@@ -44,7 +45,9 @@ MenuStateJoinGame::MenuStateJoinGame(Program *program, MainMenu *mainMenu, bool 
 	Config &config= Config::getInstance();
 	NetworkManager &networkManager= NetworkManager::getInstance();
 
-	servers.load(serverFileName);
+	if(fileExists(serverFileName)){
+		servers.load(serverFileName);
+	}
 
 	//buttons
 	buttonReturn.init(325, 300, 125);

@@ -33,7 +33,7 @@ private:
 
 public:
     static Config &getInstance();
-	void save(const string &path="glest.ini");
+	void save(const string &path="");
 
 	int getInt(const string &key) const;
 	bool getBool(const string &key) const;

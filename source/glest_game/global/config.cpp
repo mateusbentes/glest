@@ -13,6 +13,8 @@
 
 #include "util.h"
 
+#include "game_util.h"
+
 #include "leak_dumper.h"
 
 namespace Glest{ namespace Game{
@@ -22,7 +24,13 @@ namespace Glest{ namespace Game{
 // =====================================================
 
 Config::Config(){
-	properties.load("glest.ini");
+	string userIni= getGlestUserDir()+"/glest.ini";
+	if(Shared::Util::fileExists(userIni)){
+		properties.load(userIni);
+	}
+	else{
+		properties.load("glest.ini");
+	}
 }
 
 Config &Config::getInstance(){
@@ -31,7 +39,7 @@ Config &Config::getInstance(){
 }
 
 void Config::save(const string &path){
-	properties.save(path);
+	properties.save(path.empty()? getGlestUserDir()+"/glest.ini" : path);
 }
 
 int Config::getInt(const string &key) const{
