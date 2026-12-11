@@ -33,7 +33,11 @@ const string mailString= "contact_game@glest.org";
 const string glestVersionString= "v3.2.2";
 
 string getGlestUserDir(){
+#ifdef _WIN32
+	const char *home= getenv("USERPROFILE");
+#else
 	const char *home= getenv("HOME");
+#endif
 	string dir= (home != NULL && home[0] != '\0') ? string(home)+"/.glest" : string(".glest");
 #ifdef _WIN32
 	_mkdir(dir.c_str());

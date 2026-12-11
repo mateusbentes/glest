@@ -51,8 +51,15 @@ cmake --build --preset windows
 ```
 
 Produces `glest.exe` and `glest_editor.exe` at the game root, both with
-`glest.ico` embedded (Windows has no shortcut "actions" like Linux .desktop,
-so the editor is just the second .exe beside the game).
+`glest.ico` embedded. Run once to create the Desktop shortcuts (game + editor,
+both pointing at `glest.ico`):
+
+```bat
+Install-Windows-Shortcut.bat
+```
+
+Windows `.lnk` has no "actions" like a Linux `.desktop`, so the editor gets its
+own shortcut (`Glest Editor.lnk`) next to `Glest.lnk` on the Desktop.
 
 ### macOS
 
@@ -81,8 +88,12 @@ Finder), so keep `data/`, `techs/`, etc. beside it.
 ## Runtime layout
 
 The game expects its data folders (`data/`, `techs/`, `maps/`, ...) in the
-working directory (the .desktop entry sets `Path=` accordingly), and reads/
-writes `glest.ini` there.
+working directory (the `.desktop`/`.lnk` entries set `Path=`/`WorkingDirectory=`
+accordingly). Writable per-user files (`glest.log`, the saved `glest.ini`,
+`ai*.log`, `servers.ini`, crash dump) go to the user dir instead — `~/.glest`
+on Linux/macOS, `%USERPROFILE%\.glest` on Windows — so read-only installs
+(e.g. `/opt`, `C:\Program Files`) work. The shipped `glest.ini` next to the
+binary is used as the default config until the user saves their own.
 
 ## Porting notes (what changed vs the original 3.2.1 Jam/autotools build)
 
